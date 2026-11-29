@@ -1,0 +1,6 @@
+storage/
+app/config.local.php
+*.sqlite*
+.DS_Store
+uploads/products/*
+!uploads/products/.gitkeep
