@@ -9,7 +9,7 @@
 <div class="wrap">
   <div class="grid g3" style="margin-bottom:50px">
     <?php foreach (design_packages() as $k => [$t, $price, $desc]): ?>
-    <div class="svc"><h3><?= e($t) ?></h3><b style="color:var(--wine)"><?= e($price) ?></b><p><?= e($desc) ?></p></div>
+    <div class="svc"><h3><?= e($t) ?></h3><b class="svc-price"><?= e($price) ?></b><p><?= e($desc) ?></p><a class="btn btn-outline" href="?paket=<?= $k ?>#randevu">Bu paketi seç</a></div>
     <?php endforeach; ?>
   </div>
   <div class="split" style="margin-bottom:50px">
@@ -23,7 +23,7 @@
         <li>Uygun ölçüde bulunmazsa özel ölçü dokuma teklifi hazırlarız</li>
       </ul>
     </div>
-    <img src="/assets/img/products/nain-9la-200x300-4.jpg" alt="Oturma odasında Nain halısı" loading="lazy">
+    <figure class="split-img"><img src="/assets/img/products/nain-9la-200x300-4.jpg" alt="Oturma odasında Nain halısı" width="1100" height="785"></figure>
   </div>
   <?php if ($errors): ?><div class="flash flash-error">Lütfen işaretli alanları kontrol edin. <?= e($errors['form'] ?? '') ?></div><?php endif; ?>
   <form method="post" action="/ic-mimarlik" enctype="multipart/form-data" class="form" style="margin-bottom:60px" novalidate id="randevu">

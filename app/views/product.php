@@ -89,7 +89,7 @@ $labels = ['Ana görünüm', 'Dokuma detayı', 'Köşe ve saçak', 'Mekânda gö
   <?php if ($similar): ?>
   <section class="section" style="padding-top:20px">
     <div class="section-head"><h2>Benzer halılar</h2></div>
-    <div class="grid g4"><?php foreach ($similar as $s) partial('_card', ['p' => $s]); ?></div>
+    <div class="grid products g4"><?php foreach ($similar as $s) partial('_card', ['p' => $s]); ?></div>
   </section>
   <?php endif; ?>
 </div>

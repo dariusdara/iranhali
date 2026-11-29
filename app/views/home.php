@@ -18,11 +18,11 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Menşeye göre</span><h2>Koleksiyonlar</h2></div><a href="/halilar" class="btn btn-outline btn-sm">Tümünü gör</a></div>
-    <div class="grid g4">
+    <div class="grid g4 ocards">
       <?php foreach ($originCards as $o): $im = json_decode($o['images'] ?? '[]', true); ?>
       <a class="ocard" href="/koleksiyon/<?= e(slugify($o['origin'])) ?>">
         <img src="<?= e($im[1] ?? ($im[0] ?? '/assets/img/placeholder.svg')) ?>" alt="<?= e($o['origin']) ?> halısı" loading="lazy">
-        <div><b><?= e($o['origin']) ?></b><span><?= (int) $o['c'] ?> halı · <?= money($o['min_price']) ?>'den başlayan</span></div>
+        <div><b><?= e($o['origin']) ?></b><span><?= (int) $o['c'] ?> halı · <?= money($o['min_price']) ?>'den</span></div>
       </a>
       <?php endforeach; ?>
     </div>
@@ -32,7 +32,7 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Seçkiler</span><h2>Öne çıkan halılar</h2></div><p>Uzmanlarımızın bu ay seçtiği parçalar</p></div>
-    <div class="grid g4"><?php foreach ($featured as $p) partial('_card', ['p' => $p]); ?></div>
+    <div class="grid products g4"><?php foreach ($featured as $p) partial('_card', ['p' => $p]); ?></div>
   </div>
 </section>
 
@@ -62,14 +62,14 @@
       </ul>
       <a class="btn" href="/sayfa/hakkimizda">Hikâyemiz</a>
     </div>
-    <img src="/assets/img/products/tebriz-madalyon-250x350-4.jpg" alt="Salonda serili Tebriz halısı" loading="lazy">
+    <figure class="split-img"><img src="/assets/img/products/tebriz-madalyon-250x350-4.jpg" alt="Salonda serili Tebriz halısı" width="1100" height="785"></figure>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Yeni gelenler</span><h2>Koleksiyona yeni katılanlar</h2></div><a href="/halilar?sort=new" class="btn btn-outline btn-sm">Tümü</a></div>
-    <div class="grid g4"><?php foreach ($newest as $p) partial('_card', ['p' => $p]); ?></div>
+    <div class="grid products g4"><?php foreach ($newest as $p) partial('_card', ['p' => $p]); ?></div>
   </div>
 </section>
 
@@ -77,9 +77,9 @@
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Müşterilerimiz</span><h2>Ne diyorlar?</h2></div></div>
     <div class="grid g3">
-      <div class="quote"><div class="stars">★★★★★</div><p>“Salonumuz için özel ölçü Nain sipariş ettik. Süreç boyunca dokuma fotoğrafları gönderdiler, sonuç muhteşem.”</p><b>Elif K.</b> <span class="muted small">· İstanbul</span></div>
-      <div class="quote"><div class="stars">★★★★★</div><p>“İç mimar arkadaşlar evimize gelip üç halıyı denettirdi. Hiç düşünmediğimiz bir Kum ipek halıda karar kıldık.”</p><b>Murat A.</b> <span class="muted small">· Ankara</span></div>
-      <div class="quote"><div class="stars">★★★★★</div><p>“Sertifikası, faturası, sigortalı kargosu… Her şey çok profesyonel. Tebriz halımız iki günde geldi.”</p><b>Zeynep T.</b> <span class="muted small">· İzmir</span></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“Salonumuz için özel ölçü Nain sipariş ettik. Süreç boyunca dokuma fotoğrafları gönderdiler, sonuç muhteşem.”</p><div><b>Elif K.</b> <span class="muted small">· İstanbul</span></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“İç mimar arkadaşlar evimize gelip üç halıyı denettirdi. Hiç düşünmediğimiz bir Kum ipek halıda karar kıldık.”</p><div><b>Murat A.</b> <span class="muted small">· Ankara</span></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“Sertifikası, faturası, sigortalı kargosu… Her şey çok profesyonel. Tebriz halımız iki günde geldi.”</p><div><b>Zeynep T.</b> <span class="muted small">· İzmir</span></div></div>
     </div>
   </div>
 </section>
@@ -92,6 +92,6 @@
       <p>Düğüm yoğunluğu, raj ve la kavramları, ipek ile floş ayrımı, doğal boya… Doğru halıyı seçmeniz için bilmeniz gereken her şeyi rehberimizde topladık.</p>
       <a class="btn btn-outline" href="/rehber">Rehberi oku</a>
     </div>
-    <img src="/assets/img/products/isfahan-seirafian-160x240-2.jpg" alt="İsfahan halısı dokuma detayı" loading="lazy">
+    <figure class="split-img"><img src="/assets/img/products/isfahan-seirafian-160x240-2.jpg" alt="İsfahan halısı dokuma detayı" width="900" height="900"></figure>
   </div>
 </section>

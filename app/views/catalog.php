@@ -59,7 +59,7 @@ $action = $originRow ? '/koleksiyon/' . slugify($originRow['origin']) : '/halila
     <?php if (!$res['items']): ?>
       <div class="empty"><h3>Aradığınız kriterlerde halı bulunamadı</h3><p class="muted">Filtreleri genişletebilir ya da tam istediğiniz ölçüde halıyı size özel dokutabilirsiniz.</p><a class="btn" href="/ozel-olcu">Özel ölçü halı</a></div>
     <?php else: ?>
-      <div class="grid g3"><?php foreach ($res['items'] as $p) partial('_card', ['p' => $p]); ?></div>
+      <div class="grid products g3"><?php foreach ($res['items'] as $p) partial('_card', ['p' => $p]); ?></div>
       <?php if ($res['pages'] > 1): ?>
       <nav class="pager" aria-label="Sayfalar"><?php for ($i = 1; $i <= $res['pages']; $i++): ?><?php if ($i === $res['page']): ?><span class="on"><?= $i ?></span><?php else: ?><a href="?<?= e($qs()) ?>&sayfa=<?= $i ?>"><?= $i ?></a><?php endif; ?><?php endfor; ?></nav>
       <?php endif; ?>

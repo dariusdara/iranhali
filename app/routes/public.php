@@ -4,7 +4,10 @@ declare(strict_types=1);
 /* ---------------- Home & catalogue ---------------- */
 route('GET', '/', function () {
     $featured = rows("SELECT * FROM products WHERE status='active' AND featured=1 AND stock>0 ORDER BY created_at DESC LIMIT 8");
-    $newest = rows("SELECT * FROM products WHERE status='active' AND stock>0 ORDER BY created_at DESC LIMIT 4");
+    $need = (4 - count($featured) % 4) % 4;
+    if ($need) $featured = array_merge($featured, rows("SELECT * FROM products WHERE status='active' AND featured=0 AND stock>0 ORDER BY created_at ASC LIMIT $need"));
+    $used = array_map(fn($r) => (int) $r['id'], $featured) ?: [0];
+    $newest = rows("SELECT * FROM products WHERE status='active' AND stock>0 AND id NOT IN (" . implode(',', $used) . ") ORDER BY created_at DESC LIMIT 4");
     $org = rows("SELECT origin, COUNT(*) c, MIN(price) min_price, (SELECT images FROM products p2 WHERE p2.origin=p.origin AND p2.status='active' ORDER BY featured DESC LIMIT 1) images FROM products p WHERE status='active' GROUP BY origin ORDER BY c DESC LIMIT 8");
     render('home', ['featured' => $featured, 'newest' => $newest, 'originCards' => $org, 'seo' => seo([
         'jsonld' => ['@context' => 'https://schema.org', '@type' => 'Store', 'name' => setting('site_name'), 'url' => abs_url('/'), 'telephone' => setting('phone'), 'address' => setting('address'), 'image' => abs_url('/assets/img/og.jpg')],

@@ -25,7 +25,7 @@
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
 <?php if (setting('payment_test_mode') === '1'): ?>
-<div class="testbar">TEST MODU: Bu sitede gerçek ödeme alınmaz. Kart ödemesini <b>4242 4242 4242 4242</b> ile deneyebilirsiniz.</div>
+<div class="testbar"><b>TEST MODU</b><span class="hide-sm">: Bu sitede gerçek ödeme alınmaz. Kart ödemesini <b>4242 4242 4242 4242</b> ile deneyebilirsiniz.</span><span class="show-sm"> · Gerçek ödeme alınmaz · Test kartı 4242 4242 4242 4242</span></div>
 <?php endif; ?>
 <div class="topbar">
   <div class="wrap topbar-in">
