@@ -1,0 +1,7 @@
+<div class="bar"><form method="get" class="inline"><input name="q" placeholder="Ürün ara" value="<?= e($_GET['q'] ?? '') ?>"><select name="durum" onchange="this.form.submit()"><option value="">Tümü</option><option value="tukenen" <?= ($_GET['durum'] ?? '') === 'tukenen' ? 'selected' : '' ?>>Satılan / tükenen</option><option value="pasif" <?= ($_GET['durum'] ?? '') === 'pasif' ? 'selected' : '' ?>>Taslak</option></select><button class="btn btn-sm btn-light">Ara</button></form><a class="btn btn-sm" href="/yonetim/urun/yeni">+ Yeni ürün</a></div>
+<div class="panel"><div class="tbl-wrap"><table class="tbl">
+<tr><th></th><th>Ürün</th><th>Menşe</th><th>Ölçü</th><th>Fiyat</th><th>Stok</th><th>Durum</th><th>Görüntülenme</th></tr>
+<?php foreach ($items as $p): ?>
+<tr><td><img src="<?= e(product_image($p)) ?>" alt="" class="thumb"></td><td><a href="/yonetim/urun/<?= $p['id'] ?>"><b><?= e($p['title']) ?></b></a><br><span class="small muted">IH-<?= $p['id'] ?><?= $p['featured'] ? ' · ★ Öne çıkan' : '' ?></span></td><td><?= e($p['origin']) ?></td><td><?= e(product_size($p)) ?></td><td><?= money($p['price']) ?><?php if ($p['old_price']): ?><br><s class="small muted"><?= money($p['old_price']) ?></s><?php endif; ?></td><td><?= $p['stock'] > 0 ? (int) $p['stock'] : '<span class="status status-iptal">Satıldı</span>' ?></td><td><?= $p['status'] === 'active' ? '<span class="status status-odendi">Yayında</span>' : '<span class="status">Taslak</span>' ?></td><td><?= (int) $p['views'] ?></td></tr>
+<?php endforeach; ?>
+</table></div></div>

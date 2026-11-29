@@ -336,3 +336,5 @@ p{margin:0 0 1em}
   .section{padding:48px 0}
   .timeline li{font-size:11px}
 }
+body,h1,h2,h3,h4,.kpi b{font-variant-numeric:lining-nums}
+@media (max-width:900px){.topbar{display:none}.testbar{font-size:12px;padding:4px 10px}}

@@ -5,11 +5,6 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 if ($path !== '/' && str_ends_with($path, '/')) $path = rtrim($path, '/');
 
-// PHP built-in server: serve static files directly
-if (PHP_SAPI === 'cli-server') {
-    $file = ROOT . $path;
-    if ($path !== '/' && is_file($file) && !str_starts_with($path, '/app/')) return false;
-}
 
 $routes = [];
 function route(string $m, string $pattern, callable $h): void { $GLOBALS['routes'][] = [$m, $pattern, $h]; }
