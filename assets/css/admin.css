@@ -51,3 +51,21 @@
   .adm-main{padding:16px}
   .adm-top h1{font-size:1.5rem}
 }
+
+/* mobile polish */
+.adm-grid>*,.adm-grid2>*{min-width:0}
+@media (max-width:760px){
+  .panel{padding:16px;border-radius:8px}
+  .kpis{gap:10px}
+  .adm-top{gap:10px}
+  .adm-top h1{font-size:1.35rem;line-height:1.2}
+  .tbl-cards,.tbl-cards tbody{display:block}
+  .tbl-cards thead,.tbl-cards tr:has(th){display:none}
+  .tbl-cards tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tbl-cards td{border:0;padding:0;white-space:normal}
+  .tbl-cards td.cell-thumb{flex:0 0 54px}
+  .tbl-cards td.cell-main{flex:1 1 100%;font-size:15px}
+  .tbl-cards td.cell-main.with-thumb{flex:1 1 calc(100% - 72px)}
+  .tbl-cards td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+  .tbl-cards td:empty{display:none}
+}

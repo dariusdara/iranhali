@@ -45,7 +45,7 @@ $action = $originRow ? '/koleksiyon/' . slugify($originRow['origin']) : '/halila
 
   <div>
     <div class="cat-top">
-      <div><button type="button" class="btn btn-sm btn-light filter-toggle" data-open-filters>☰ Filtrele</button> <span class="muted"><?= (int) $res['total'] ?> halı bulundu</span></div>
+      <div><button type="button" class="btn btn-sm btn-light filter-toggle" data-open-filters>☰ Filtrele</button> <span class="muted"><?= (int) $res['total'] ?> halı<span class="hide-sm"> bulundu</span></span></div>
       <form method="get" action="<?= e($action) ?>">
         <?php foreach ($_GET as $k => $v) { if ($k === 'sort' || $k === 'sayfa') continue; foreach ((array) $v as $vv) if (is_string($vv)) echo '<input type="hidden" name="' . e($k) . (is_array($v) ? '[]' : '') . '" value="' . e($vv) . '">'; } ?>
         <select name="sort" onchange="this.form.submit()" aria-label="Sırala">

@@ -8,7 +8,7 @@
   <div class="row"><span>Kargo (sigortalı)</span><span><?= $t['shipping'] > 0 ? money($t['shipping']) : 'Ücretsiz' ?></span></div>
   <div class="row total"><span>Toplam</span><span><?= money($t['total']) ?></span></div>
   <p class="small muted">KDV dahildir.</p>
-  <form method="post" action="/sepet/kupon" class="coupon"><?= csrf_field() ?><input name="coupon" placeholder="Kupon kodu" value="<?= e($t['coupon'] ?? '') ?>" aria-label="Kupon kodu"><button class="btn btn-sm btn-light">Uygula</button></form>
+  <div class="coupon"><input form="coupon-form" name="coupon" placeholder="Kupon kodu" value="<?= e($t['coupon'] ?? '') ?>" aria-label="Kupon kodu"><button form="coupon-form" class="btn btn-sm btn-light">Uygula</button></div>
   <?php if (empty($t['coupon'])): ?><p class="small muted" style="margin-top:6px">İlk alışverişe özel: <b>HOSGELDIN5</b></p><?php endif; ?>
   <?= $slot ?? '' ?>
 </aside>

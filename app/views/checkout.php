@@ -50,4 +50,5 @@
     </div>
     <?php partial('_summary', ['lines' => $lines, 't' => $t, 'showItems' => true, 'slot' => '<button class="btn btn-block btn-gold" style="margin-top:14px">Siparişi onayla</button><p class="small muted center" style="margin-top:10px">🔒 Bilgileriniz SSL ile korunur</p>']); ?>
   </form>
+  <form id="coupon-form" hidden method="post" action="/sepet/kupon"><?= csrf_field() ?></form>
 </div>

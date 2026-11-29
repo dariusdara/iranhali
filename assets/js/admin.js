@@ -12,3 +12,18 @@
   list.addEventListener('drop', e => { e.preventDefault(); sync(); });
   list.addEventListener('dragend', sync);
 })();
+
+// mobile: label table cells so rows can render as cards
+document.querySelectorAll('table.tbl').forEach(t => {
+  const heads = [...t.querySelectorAll('thead th, tr:first-child th')].map(th => th.textContent.trim());
+  t.querySelectorAll('tbody tr, tr').forEach(tr => {
+    const tds = [...tr.children].filter(c => c.tagName === 'TD'); if (!tds.length) return;
+    let main = false;
+    tds.forEach((td, i) => {
+      if (!main && td.querySelector('img.thumb') && !td.textContent.trim()) { td.classList.add('cell-thumb'); return; }
+      if (!main) { td.classList.add('cell-main'); main = true; if (tds[i - 1] && tds[i - 1].classList.contains('cell-thumb')) td.classList.add('with-thumb'); return; }
+      if (heads[i]) td.dataset.label = heads[i];
+    });
+  });
+  t.classList.add('tbl-cards');
+});

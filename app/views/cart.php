@@ -20,6 +20,7 @@
       <?php endforeach; ?>
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a href="/halilar" class="btn btn-light">← Alışverişe devam</a><button class="btn btn-light">Sepeti güncelle</button></div>
     </form>
+    <form id="coupon-form" hidden method="post" action="/sepet/kupon"><?= csrf_field() ?></form>
     <?php partial('_summary', ['lines' => $lines, 't' => $t, 'slot' => '<a class="btn btn-block" style="margin-top:14px" href="/odeme">Ödemeye geç</a><p class="small muted center" style="margin-top:10px">🔒 256-bit SSL ile güvenli ödeme</p>']); ?>
   </div>
   <?php endif; ?>

@@ -94,10 +94,12 @@ route('POST', '/sepet/guncelle', function () {
 route('POST', '/sepet/kupon', function () {
     csrf_check();
     $code = post('coupon', 40);
-    if ($code === '') { unset($_SESSION['coupon']); flash('info', 'Kupon kaldırıldı.'); redirect('/sepet'); }
+    $back = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
+    $back = in_array($back, ['/sepet', '/odeme'], true) ? $back : '/sepet';
+    if ($code === '') { unset($_SESSION['coupon']); flash('info', 'Kupon kaldırıldı.'); redirect($back); }
     $c = coupon_apply($code);
     flash($c ? 'success' : 'error', $c ? "{$c['code']} kuponu uygulandı (%" . (float) $c['percent'] . ' indirim).' : 'Kupon kodu geçersiz.');
-    redirect($_SERVER['HTTP_REFERER'] ?? '/sepet');
+    redirect($back);
 });
 
 /* ---------------- Checkout ---------------- */
