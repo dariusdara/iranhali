@@ -8,6 +8,10 @@
   <a href="/yonetim/mesajlar" class="kpi"><span>Okunmamış mesaj</span><b><?= $stats['new_msgs'] ?></b></a>
   <a href="/yonetim/urunler" class="kpi"><span>Satıştaki halı / stok değeri</span><b><?= $stats['active_products'] ?> · <?= money($stats['stock_value']) ?></b></a>
 </div>
+<?php if ($reminders): ?><section class="panel rem-panel"><div class="bar" style="margin-bottom:8px"><h2 style="margin:0">Hatırlatmalar (bugün ve yarın)</h2><a class="small" href="/yonetim/hatirlatmalar">Tümü →</a></div>
+  <?php foreach ($reminders as $n): $late = substr($n['remind_at'], 0, 10) <= date('Y-m-d'); ?><div class="rem"><span class="status <?= $late ? 'status-iptal' : 'status-beklemede' ?>"><?= e(tr_date($n['remind_at'], strlen($n['remind_at']) > 10)) ?></span> <a href="/yonetim/musteri/<?= $n['customer_id'] ?>"><b><?= e($n['name']) ?></b></a> · <?= e(mb_strimwidth($n['body'], 0, 100, '…')) ?></div><?php endforeach; ?>
+</section><?php endif; ?>
+<div class="ledger-strip"><a href="/yonetim/muhasebe">Bu ay muhasebe: <b class="pos">+<?= money($ledgerMonth['gelir']) ?></b> gelir · <b class="neg">−<?= money($ledgerMonth['gider']) ?></b> gider · Net <b><?= money($ledgerMonth['gelir'] - $ledgerMonth['gider']) ?></b> →</a></div>
 <div class="adm-grid">
   <section class="panel"><h2>Son siparişler</h2>
     <?php if (!$orders): ?><p class="muted">Henüz sipariş yok.</p><?php else: ?>

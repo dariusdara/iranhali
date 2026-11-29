@@ -33,7 +33,7 @@ route('POST', '/yonetim/giris', function () {
 route('POST', '/yonetim/cikis', function () { csrf_check(); unset($_SESSION['admin_id'], $_SESSION['admin_name']); session_regenerate_id(true); redirect('/yonetim/giris'); });
 
 route('GET', '/yonetim', function () {
-    require_admin();
+    require_admin(); crm_sync();
     $paid = "status NOT IN ('iptal','iade') AND payment_status = 'odendi'";
     $stats = [
         'orders_today' => (int) val("SELECT COUNT(*) FROM orders WHERE date(created_at) = date('now','localtime')"),
@@ -50,7 +50,9 @@ route('GET', '/yonetim', function () {
     $custom = rows("SELECT * FROM custom_requests ORDER BY id DESC LIMIT 5");
     $design = rows("SELECT * FROM design_requests ORDER BY id DESC LIMIT 5");
     $top = rows("SELECT title, views, slug FROM products WHERE status='active' ORDER BY views DESC LIMIT 5");
-    admin_render('dashboard', compact('stats', 'orders', 'custom', 'design', 'top') + ['title' => 'Özet']);
+    $reminders = rows("SELECT n.*, c.name FROM crm_notes n JOIN customers c ON c.id = n.customer_id WHERE n.done = 0 AND n.remind_at IS NOT NULL AND n.remind_at <> '' AND date(n.remind_at) <= date('now','localtime','+1 day') ORDER BY n.remind_at LIMIT 8");
+    $ledgerMonth = ['gelir' => (float) val("SELECT COALESCE(SUM(amount),0) FROM ledger WHERE kind='gelir' AND strftime('%Y-%m', entry_date) = ?", [date('Y-m')]), 'gider' => (float) val("SELECT COALESCE(SUM(amount),0) FROM ledger WHERE kind='gider' AND strftime('%Y-%m', entry_date) = ?", [date('Y-m')])];
+    admin_render('dashboard', compact('stats', 'orders', 'custom', 'design', 'top', 'reminders', 'ledgerMonth') + ['title' => 'Özet']);
 });
 
 /* ---------- products ---------- */

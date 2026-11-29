@@ -41,7 +41,7 @@ function update(string $table, int $id, array $data): void
 function db_migrate(): void
 {
     $v = (int) db()->query('PRAGMA user_version')->fetchColumn();
-    if ($v >= 1) return;
+    if ($v < 1) {
     db()->exec(<<<SQL
 CREATE TABLE IF NOT EXISTS admins (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, name TEXT, password_hash TEXT NOT NULL, created_at TEXT);
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);
@@ -79,6 +79,31 @@ CREATE TABLE IF NOT EXISTS newsletter (id INTEGER PRIMARY KEY AUTOINCREMENT, ema
 SQL);
     seed();
     db()->exec('PRAGMA user_version = 1');
+    }
+    if ($v < 2) {
+        db()->exec(<<<SQL
+CREATE TABLE IF NOT EXISTS customers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, phone TEXT, phone_key TEXT, email TEXT, email_key TEXT, city TEXT,
+  address TEXT, company TEXT, tax_no TEXT, tags TEXT DEFAULT '', source TEXT, notes TEXT, created_at TEXT, updated_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone_key);
+CREATE INDEX IF NOT EXISTS idx_customers_email ON customers(email_key);
+CREATE TABLE IF NOT EXISTS crm_notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER REFERENCES customers(id) ON DELETE CASCADE, kind TEXT, body TEXT,
+  remind_at TEXT, done INTEGER DEFAULT 0, author TEXT, created_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_notes_customer ON crm_notes(customer_id);
+CREATE TABLE IF NOT EXISTS ledger (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entry_date TEXT, kind TEXT, category TEXT, amount REAL, method TEXT,
+  customer_id INTEGER, order_id INTEGER, auto TEXT, description TEXT, doc_no TEXT, created_at TEXT, updated_at TEXT);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_ledger_auto ON ledger(auto) WHERE auto IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ledger_date ON ledger(entry_date);
+CREATE INDEX IF NOT EXISTS idx_ledger_customer ON ledger(customer_id);
+SQL);
+        foreach (['orders', 'custom_requests', 'design_requests', 'messages'] as $t) {
+            $cols = array_column(rows("PRAGMA table_info($t)"), 'name');
+            if (!in_array('customer_id', $cols, true)) db()->exec("ALTER TABLE $t ADD COLUMN customer_id INTEGER");
+        }
+        db()->exec('PRAGMA user_version = 2');
+    }
 }
 
 function default_settings(): array

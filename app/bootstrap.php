@@ -48,5 +48,6 @@ require APP . '/lib/db.php';
 require APP . '/lib/helpers.php';
 require APP . '/lib/shop.php';
 require APP . '/lib/upload.php';
+require APP . '/lib/crm.php';
 
 db_migrate();

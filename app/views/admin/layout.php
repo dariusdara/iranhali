@@ -1,7 +1,7 @@
 <?php $cur = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 $badge = fn($sql) => (int) val($sql);
-$nc = $badge("SELECT COUNT(*) FROM custom_requests WHERE status='yeni'"); $nd = $badge("SELECT COUNT(*) FROM design_requests WHERE status='yeni'"); $nm = $badge("SELECT COUNT(*) FROM messages WHERE status='yeni'"); $no = $badge("SELECT COUNT(*) FROM orders WHERE status IN ('odeme_bekleniyor','odendi')");
-$nav = [['/yonetim', 'Özet', 0], ['/yonetim/siparisler', 'Siparişler', $no], ['/yonetim/urunler', 'Ürünler', 0], ['/yonetim/ozel-olcu', 'Özel ölçü', $nc], ['/yonetim/ic-mimarlik', 'İç mimarlık', $nd], ['/yonetim/mesajlar', 'Mesajlar', $nm], ['/yonetim/kuponlar', 'Kuponlar & bülten', 0], ['/yonetim/rapor', 'Rapor & komisyon', 0], ['/yonetim/ayarlar', 'Ayarlar', 0]]; ?>
+$nc = $badge("SELECT COUNT(*) FROM custom_requests WHERE status='yeni'"); $nd = $badge("SELECT COUNT(*) FROM design_requests WHERE status='yeni'"); $nm = $badge("SELECT COUNT(*) FROM messages WHERE status='yeni'"); $no = $badge("SELECT COUNT(*) FROM orders WHERE status IN ('odeme_bekleniyor','odendi')"); $nr = due_reminders_count();
+$nav = [['/yonetim', 'Özet', 0], ['/yonetim/siparisler', 'Siparişler', $no], ['/yonetim/musteriler', 'Müşteriler (CRM)', $nr], ['/yonetim/muhasebe', 'Ön muhasebe', 0], ['/yonetim/urunler', 'Ürünler', 0], ['/yonetim/ozel-olcu', 'Özel ölçü', $nc], ['/yonetim/ic-mimarlik', 'İç mimarlık', $nd], ['/yonetim/mesajlar', 'Mesajlar', $nm], ['/yonetim/kuponlar', 'Kuponlar & bülten', 0], ['/yonetim/rapor', 'Rapor & komisyon', 0], ['/yonetim/ayarlar', 'Ayarlar', 0]]; ?>
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title><?= e($seo['title']) ?></title>
@@ -12,7 +12,7 @@ $nav = [['/yonetim', 'Özet', 0], ['/yonetim/siparisler', 'Siparişler', $no], [
 </head><body class="adm">
 <aside class="adm-side" data-side>
   <a class="adm-logo" href="/yonetim"><?= e(setting('site_name')) ?><small>Yönetim paneli</small></a>
-  <nav><?php foreach ($nav as [$href, $label, $n]): ?><a href="<?= $href ?>" class="<?= ($cur === $href || ($href !== '/yonetim' && str_starts_with($cur, $href))) ? 'on' : '' ?>"><?= e($label) ?><?php if ($n): ?><span><?= $n ?></span><?php endif; ?></a><?php endforeach; ?></nav>
+  <nav><?php foreach ($nav as [$href, $label, $n]): ?><a href="<?= $href ?>" class="<?= ($cur === $href || ($href !== '/yonetim' && str_starts_with($cur, $href)) || ($href === '/yonetim/musteriler' && (str_starts_with($cur, '/yonetim/musteri') || $cur === '/yonetim/hatirlatmalar'))) ? 'on' : '' ?>"><?= e($label) ?><?php if ($n): ?><span><?= $n ?></span><?php endif; ?></a><?php endforeach; ?></nav>
   <div class="adm-side-foot"><a href="/" target="_blank">Siteyi görüntüle ↗</a><form method="post" action="/yonetim/cikis"><?= csrf_field() ?><button class="link">Çıkış yap</button></form></div>
 </aside>
 <div class="adm-main">

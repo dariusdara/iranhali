@@ -11,6 +11,7 @@ function route(string $m, string $pattern, callable $h): void { $GLOBALS['routes
 
 require APP . '/routes/public.php';
 require APP . '/routes/admin.php';
+require APP . '/routes/crm.php';
 
 foreach ($GLOBALS['routes'] as [$m, $pattern, $h]) {
     if ($m !== $method && !($m === 'GET' && $method === 'HEAD')) continue;

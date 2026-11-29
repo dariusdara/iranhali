@@ -24,7 +24,7 @@ function setting(string $k, $default = '')
 }
 function set_setting(string $k, string $v): void { q('INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', [$k, $v]); }
 
-function money($n): string { return number_format((float) $n, 0, ',', '.') . ' ₺'; }
+function money($n): string { return number_format((float) $n, 0, ',', '.') . "\u{00A0}₺"; }
 function now(): string { return date('Y-m-d H:i:s'); }
 function tr_date(?string $d, bool $time = true): string
 {

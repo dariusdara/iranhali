@@ -27,3 +27,14 @@ document.querySelectorAll('table.tbl').forEach(t => {
   });
   t.classList.add('tbl-cards');
 });
+
+// ledger forms: show only the categories of the chosen kind
+document.querySelectorAll('select[data-kind]').forEach(kindSel => {
+  const form = kindSel.closest('form'); const cat = form && form.querySelector('select[data-cat]'); if (!cat) return;
+  const all = [...cat.options].map(o => ({ k: o.dataset.k, v: o.value, t: o.textContent, s: o.selected }));
+  const apply = (keep) => {
+    const cur = keep ? cat.value : null; cat.innerHTML = '';
+    all.filter(o => o.k === kindSel.value).forEach(o => { const op = new Option(o.t, o.v); if (o.v === cur) op.selected = true; cat.add(op); });
+  };
+  apply(true); kindSel.addEventListener('change', () => apply(false));
+});
